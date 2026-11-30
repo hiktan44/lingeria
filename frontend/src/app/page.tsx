@@ -1,5 +1,6 @@
 'use client';
 
+import Script from 'next/script';
 import Link from 'next/link';
 import { useT } from '../lib/i18n';
 import { LangSwitch } from '../components/LangSwitch';
@@ -23,6 +24,7 @@ export default function Home() {
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white selection:bg-purple-500/30 font-sans overflow-x-hidden">
+      <Script src="/site-visit-preference.js" strategy="afterInteractive" data-site-origin="https://lingeria.fasheone.com" data-public-paths="/" data-session-keys="auth_token" />
       {/* Navbar Placeholder */}
       <nav className="fixed w-full z-50 top-0 border-b border-white/5 bg-black/50 backdrop-blur-md">
         <div className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">

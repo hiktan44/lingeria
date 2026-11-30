@@ -1,0 +1,45 @@
+services:
+  site-sayaci:
+    build: ./site-sayaci
+    restart: unless-stopped
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ['no-new-privileges:true']
+    expose: ["3806"]
+    networks: [coolify]
+    volumes:
+      - private:/var/lib/site-sayaci
+      - aggregate:/var/lib/site-sayaci/out
+    environment:
+      SITE_ID: lingeria
+      SITE_ORIGIN: https://lingeria.fasheone.com
+      SITE_VISITS_ENABLED: "${SITE_VISITS_ENABLED:-0}"
+    labels:
+      com.seymata.site-visits.app: lingeria
+      com.seymata.site-visits.host: lingeria.fasheone.com
+      com.seymata.site-visits.schema: '1'
+      traefik.enable: 'true'
+      traefik.docker.network: coolify
+      traefik.http.routers.site-visits-lingeria.rule: "Host(`lingeria.fasheone.com`) && ((Path(`/.well-known/site-visits/client.mjs`) && (Method(`GET`) || Method(`HEAD`))) || (Path(`/.well-known/site-visits/page`) && Method(`POST`)))"
+      traefik.http.routers.site-visits-lingeria.entrypoints: https
+      traefik.http.routers.site-visits-lingeria.tls: 'true'
+      traefik.http.routers.site-visits-lingeria.service: site-visits-lingeria
+      traefik.http.routers.site-visits-lingeria.middlewares: site-visits-lingeria-privacy
+      traefik.http.services.site-visits-lingeria.loadbalancer.server.port: '3806'
+      traefik.http.middlewares.site-visits-lingeria-privacy.headers.customrequestheaders.Cookie: ''
+      traefik.http.middlewares.site-visits-lingeria-privacy.headers.customrequestheaders.Authorization: ''
+      traefik.http.middlewares.site-visits-lingeria-privacy.headers.customrequestheaders.Proxy-Authorization: ''
+      traefik.http.middlewares.site-visits-lingeria-privacy.headers.customrequestheaders.CF-Connecting-IP: ''
+      traefik.http.middlewares.site-visits-lingeria-privacy.headers.customrequestheaders.Referer: ''
+      traefik.http.middlewares.site-visits-lingeria-privacy.headers.customrequestheaders.Forwarded: ''
+      traefik.http.middlewares.site-visits-lingeria-privacy.headers.customrequestheaders.X-Forwarded-For: ''
+      traefik.http.middlewares.site-visits-lingeria-privacy.headers.customrequestheaders.X-Real-IP: ''
+networks:
+  coolify:
+    external: true
+    name: coolify
+volumes:
+  private:
+    name: site-visits-lingeria-private
+  aggregate:
+    name: site-visits-lingeria-out
