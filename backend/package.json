@@ -25,9 +25,11 @@
     "ioredis": "^5.10.1",
     "jsonwebtoken": "^9.0.3",
     "nodemailer": "^9.1.1",
-    "pg": "^8.20.0"
+    "pg": "^8.20.0",
+    "sharp": "^0.34.5"
   },
   "devDependencies": {
+    "@electric-sql/pglite": "^0.3.16",
     "@swc/core": "^1.16.0",
     "@swc/jest": "^0.2.39",
     "@types/bcrypt": "^6.0.0",

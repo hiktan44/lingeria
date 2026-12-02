@@ -125,6 +125,26 @@ export const api = {
   async getTask(taskId: string) {
     return apiRequest(`/api/v1/ai/task/${taskId}`);
   },
+
+  // Akıllı arama (Gemini Embedding): anahtar yoksa durum {enabled:false} döner.
+  async semanticStatus(): Promise<{ enabled: boolean; mode: string | null }> {
+    return apiRequest('/api/v1/semantic/status');
+  },
+
+  async semanticSearch(body: SemanticSearchBody): Promise<SemanticSearchResponse> {
+    return apiRequest('/api/v1/semantic/search', {
+      method: 'POST',
+      body: JSON.stringify(body),
+    });
+  },
+
+  async semanticSimilar(id: string, limit = 12): Promise<SemanticSearchResponse> {
+    return apiRequest(`/api/v1/semantic/similar/${encodeURIComponent(id)}?limit=${limit}`);
+  },
 };
+
+export type SemanticHit = { id: string; result_url: string; model: string | null; created_at: string; score: number | null };
+export type SemanticSearchBody = { query?: string; imageBase64?: string; imageUrl?: string; limit?: number; filters?: { model?: string } };
+export type SemanticSearchResponse = { results: SemanticHit[]; mode: string | null; fallback: boolean; message?: string };
 
 export { BACKEND_URL };

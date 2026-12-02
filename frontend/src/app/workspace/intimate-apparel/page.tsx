@@ -5,6 +5,9 @@ import { api } from '../../../lib/api';
 import { AuthModal } from '../../../components/AuthModal';
 import { useT } from '../../../lib/i18n';
 import { LangSwitch } from '../../../components/LangSwitch';
+import { SmartGallery } from '../../../components/SmartGallery';
+import { SimilarStrip } from '../../../components/SimilarStrip';
+import { useSemanticEnabled } from '../../../lib/semantic';
 
 // ── Sabitler ──────────────────────────────────────────────────────────────────
 
@@ -123,6 +126,8 @@ export default function Workspace() {
   const [user, setUser] = useState<any>(null);
   const [balance, setBalance] = useState<number | null>(null);
   const [showAuth, setShowAuth] = useState(false);
+  // Akıllı arama (Gemini Embedding): sunucuda anahtar yoksa false; arayüz eskisi gibi kalır.
+  const semanticOn = useSemanticEnabled();
 
   const [productImage, setProductImage]   = useState<string | null>(null);
   const [drawingImage, setDrawingImage]   = useState<string | null>(null);
@@ -699,6 +704,13 @@ export default function Workspace() {
             </div>
           </div>
 
+          {activeTab === 'Galeri' && semanticOn ? (
+            <SmartGallery
+              user={user}
+              onLogin={() => setShowAuth(true)}
+              onOpen={(url) => { setResultImage(url); setMukayeseImage(null); setActivePreview('model1'); setActiveTab('Üret'); }}
+            />
+          ) : (
           <div className="flex-1 p-3 overflow-auto flex items-start justify-center sm:p-6">
             <div className="w-full max-w-2xl">
               <div className="bg-[#111127] border border-[#1e1e3a] rounded-2xl overflow-hidden aspect-[3/4] flex items-center justify-center relative shadow-2xl">
@@ -797,8 +809,16 @@ export default function Workspace() {
                   </button>
                 </div>
               )}
+
+              {semanticOn && user && resultImage && !isLoading && (
+                <SimilarStrip
+                  url={activePreview === 'model2' && mukayeseImage ? mukayeseImage : resultImage}
+                  onOpen={(url) => { setResultImage(url); setMukayeseImage(null); setActivePreview('model1'); }}
+                />
+              )}
             </div>
           </div>
+          )}
         </main>
       </div>
     </React.Fragment>

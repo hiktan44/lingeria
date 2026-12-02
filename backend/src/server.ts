@@ -7,6 +7,7 @@ import { dbConfig, initDatabase, query } from './config/database';
 import { errorHandler } from './middleware/errorHandler';
 import { clientIp } from './utils/rateLimit';
 import { initCreditRefundRecovery } from './utils/creditRefund';
+import { getLingeriaSemantic } from './semantic/lingeria';
 
 dotenv.config();
 
@@ -57,11 +58,13 @@ server.get('/health', async (request, reply) => {
 import aiRouterRoutes from './api/ai-router';
 import authRouterRoutes from './api/auth-router';
 import userRouterRoutes from './api/user-router';
+import semanticRouterRoutes from './api/semantic-router';
 
 // Register routes
 server.register(authRouterRoutes, { prefix: '/api/v1/auth' });
 server.register(userRouterRoutes, { prefix: '/api/v1/user' });
 server.register(aiRouterRoutes, { prefix: '/api/v1/ai' });
+server.register(semanticRouterRoutes, { prefix: '/api/v1/semantic' });
 
 server.get('/api/v1', async (request, reply) => {
   return { message: 'LingeriaFasheone API is running', dbConnected: dbConfig.connected };
@@ -78,6 +81,12 @@ if (require.main === module) {
       await server.listen({ port, host: '0.0.0.0' });
       server.log.info(`Server running at http://localhost:${port}`);
       server.log.info(`Database connected: ${dbConfig.connected}`);
+      // Akıllı arama doldurma işçisi: ~30 sn sonra arka planda (anahtar yoksa hiçbir şey yapmaz).
+      try {
+        getLingeriaSemantic().scheduleBackfill();
+      } catch (err) {
+        server.log.warn({ error: (err as Error)?.message }, 'semantic backfill not scheduled');
+      }
     } catch (err) {
       server.log.error(err);
       process.exit(1);

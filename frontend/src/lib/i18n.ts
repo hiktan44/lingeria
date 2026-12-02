@@ -170,6 +170,31 @@ export const DICT: Record<string, Record<Lang, string>> = {
   'langSwitch.tooltip': { tr: 'Dili değiştir', en: 'Switch language' },
   'langSwitch.tr': { tr: 'TR', en: 'TR' },
   'langSwitch.en': { tr: 'EN', en: 'EN' },
+
+  // Akıllı Arama (Gemini Embedding)
+  'semantic.galleryTitle': { tr: 'Üretimlerim', en: 'My Generations' },
+  'semantic.hint': { tr: 'Yalnızca kendi üretimlerinde; görsel ve anlam benzerliğiyle arar.', en: 'Searches only your own generations by visual and semantic similarity.' },
+  'semantic.placeholder': { tr: 'Örn: kırmızı dantel sütyen takımı, plaj çekimi', en: 'E.g. red lace bra set, beach shoot' },
+  'semantic.search': { tr: 'Ara', en: 'Search' },
+  'semantic.photo': { tr: 'Fotoğrafla ara', en: 'Search by photo' },
+  'semantic.dropHint': { tr: 'Fotoğrafı bu alana sürükleyip bırakabilirsin', en: 'You can drag and drop a photo here' },
+  'semantic.clearPhoto': { tr: 'Fotoğrafı kaldır', en: 'Remove photo' },
+  'semantic.clear': { tr: 'Aramayı temizle', en: 'Clear search' },
+  'semantic.loading': { tr: 'Aranıyor…', en: 'Searching…' },
+  'semantic.empty': { tr: 'Eşleşen üretim bulunamadı.', en: 'No matching generations found.' },
+  'semantic.noGenerations': { tr: 'Henüz kayıtlı üretimin yok. İlk görselini “Üret” sekmesinden oluştur.', en: 'You have no saved generations yet. Create your first image in the “Generate” tab.' },
+  'semantic.loginRequired': { tr: 'Üretimlerini görmek ve aramak için giriş yap.', en: 'Log in to see and search your generations.' },
+  'semantic.fallback': { tr: 'Akıllı arama şu an yanıt vermedi; klasik arama sonuçları gösteriliyor.', en: 'Smart search is not responding; showing classic search results.' },
+  'semantic.similar': { tr: 'Benzerleri', en: 'Similar' },
+  'semantic.similarTitle': { tr: 'Benzer üretimler', en: 'Similar generations' },
+  'semantic.back': { tr: 'Tümüne dön', en: 'Back to all' },
+  'semantic.currentTitle': { tr: 'Bu sonuca benzeyen üretimlerin', en: 'Your generations similar to this result' },
+  'semantic.showSimilar': { tr: 'Benzerlerini göster', en: 'Show similar' },
+  'semantic.notSavedYet': { tr: 'Bu görsel henüz kaydedilmedi; birkaç saniye sonra tekrar dene.', en: 'This image is not saved yet; try again in a few seconds.' },
+  'semantic.badFile': { tr: 'Yalnızca PNG, JPG veya WEBP (en fazla 8 MB) yükleyebilirsin.', en: 'Only PNG, JPG or WEBP (max 8 MB) can be uploaded.' },
+  'semantic.error': { tr: 'Arama yapılamadı, lütfen tekrar dene.', en: 'Search failed, please try again.' },
+  'semantic.results': { tr: '{n} sonuç', en: '{n} results' },
+  'semantic.use': { tr: 'Önizlemede aç', en: 'Open in preview' },
 };
 
 // Translation function

@@ -6,6 +6,7 @@ import { buildPrompt, SHOE_NEGATIVE_PROMPT } from './promptBuilder';
 import { validateGenerateInput, validateImageField, MAX_TRANSLATE_CHARS } from '../utils/validation';
 import { ROUTE_RATE_LIMITS } from '../utils/rateLimit';
 import { refundReservedCredit } from '../utils/creditRefund';
+import { getLingeriaSemantic } from '../semantic/lingeria';
 
 const KIE_BASE = process.env.KIE_BASE_URL || 'https://api.kie.ai';
 const getKieKey = () => process.env.KIE_API_KEY || '';
@@ -293,10 +294,13 @@ export default async function aiRouterRoutes(server: FastifyInstance) {
 
       try {
         // Kredi yukarıda ayrıldı; burada yalnızca üretim kaydı yazılır.
-        await query(
-          'INSERT INTO generations (user_id, result_url, model, prompt, cost) VALUES ($1, $2, $3, $4, $5)',
+        const saved = await query(
+          'INSERT INTO generations (user_id, result_url, model, prompt, cost) VALUES ($1, $2, $3, $4, $5) RETURNING id',
           [userId, resultUrl, selectedModel, generatedPrompt, cost]
         );
+        // Akıllı arama: yanıtı bekletmeden vektöre çevir (anahtar yoksa hiçbir şey yapmaz, hata fırlatmaz).
+        const savedId = saved?.rows?.[0]?.id;
+        if (savedId) void getLingeriaSemantic().indexByIdSafe(String(savedId));
       } catch (dbErr: any) {
         server.log.error('DB update error: ' + (dbErr?.message || String(dbErr)));
       }

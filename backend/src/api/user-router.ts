@@ -1,6 +1,7 @@
 import { FastifyInstance } from 'fastify';
 import jwt from 'jsonwebtoken';
 import { query } from '../config/database';
+import { getLingeriaSemantic } from '../semantic/lingeria';
 
 async function requireAuth(request: any, reply: any) {
   const authHeader = request.headers.authorization;
@@ -58,6 +59,8 @@ export default async function userRouterRoutes(server: FastifyInstance) {
         [userId, resultUrl, model, prompt, cost]
       );
 
+      const savedId = result.rows[0]?.id;
+      if (savedId) void getLingeriaSemantic().indexByIdSafe(String(savedId));
       return reply.code(201).send({ generation: result.rows[0] });
     } catch (err: any) {
       server.log.error('Generation insert error:', err);
