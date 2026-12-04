@@ -4,6 +4,7 @@ import Script from 'next/script';
 import Link from 'next/link';
 import { useT } from '../lib/i18n';
 import { LangSwitch } from '../components/LangSwitch';
+import { OzellikTuru } from '../components/OzellikTuru';
 
 function FeatureCard({ icon, title, desc }: { icon: React.ReactNode, title: string, desc: string }) {
   return (
@@ -20,7 +21,7 @@ function FeatureCard({ icon, title, desc }: { icon: React.ReactNode, title: stri
 }
 
 export default function Home() {
-  const { t } = useT();
+  const { t, lang } = useT();
 
   return (
     <div className="min-h-screen bg-[#0a0a0a] text-white selection:bg-purple-500/30 font-sans overflow-x-hidden">
@@ -69,7 +70,7 @@ export default function Home() {
             <p className="text-gray-400 text-lg lg:text-xl mb-10 max-w-xl leading-relaxed">
               {t('hero.subtitle')}
             </p>
-            <div className="flex flex-col sm:flex-row gap-4 w-full sm:w-auto">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap gap-4 w-full sm:w-auto">
               <Link
                 href="/workspace/intimate-apparel"
                 className="group flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-gradient-to-r from-purple-600 to-pink-600 hover:from-purple-500 hover:to-pink-500 text-white font-semibold shadow-[0_0_30px_rgba(168,85,247,0.3)] transition-all"
@@ -78,8 +79,14 @@ export default function Home() {
                 <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" className="group-hover:translate-x-1 transition-transform"><path d="M5 12h14"/><path d="m12 5 7 7-7 7"/></svg>
               </Link>
               <a
+                href="#ozellik-turu"
+                className="flex items-center justify-center gap-2 px-8 py-4 rounded-lg bg-white/10 hover:bg-white/15 border border-white/15 text-white font-semibold transition-colors"
+              >
+                <span aria-hidden="true">▶</span> {lang === 'tr' ? 'Tanıtımı izle' : 'Watch tour'}
+              </a>
+              <a
                 href="#how-it-works"
-                className="flex items-center justify-center px-8 py-4 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium transition-colors"
+                className="flex items-center justify-center px-7 py-4 rounded-lg bg-white/5 hover:bg-white/10 border border-white/10 text-white font-medium transition-colors"
               >
                 {t('hero.cta.secondary')}
               </a>
@@ -114,6 +121,8 @@ export default function Home() {
           </div>
         </div>
       </section>
+
+      <OzellikTuru lang={lang} />
 
       {/* Features Section */}
       <section id="features" className="py-24 bg-[#050505] border-t border-white/5">
